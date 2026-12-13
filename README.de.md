@@ -6,6 +6,8 @@ Ein echtes DCDU fürs Homecockpit. Ein 3,5″-Touchdisplay (Guition JC3248W535C,
 das DCDU des Flugzeugs per WLAN. Tasten und Touch-Zonen bedienen das DCDU im Sim, damit lässt
 sich CPDLC mit BeyondATC direkt am Panel fliegen.
 
+![DCDU in the cockpit](docs/img/dcdu-cpdlc.jpg)
+
 ```
 MSFS 2024 + Fenix A320 ─► GlassOut ─► DCDU-Bridge.exe ──WLAN──► Display
                                          ▲                        │
@@ -22,6 +24,8 @@ MSFS 2024 + Fenix A320 ─► GlassOut ─► DCDU-Bridge.exe ──WLAN──�
 2. **https://timoe666.github.io/xte-dcdu/** in Chrome oder Edge öffnen und **Installieren** klicken.
 3. Danach fragt die Seite nach dem **WLAN**: Netz wählen, Passwort eingeben, fertig.
    Das Display zeigt jetzt *„Waiting for the PC bridge…“*.
+
+   <img src="docs/img/flash-complete.png" width="420">
 
 > Keine WLAN-Abfrage? Dann öffnet das Display ein eigenes WLAN **XTE-DCDU-Setup**. Mit dem Handy
 > verbinden und dort das Heim-WLAN wählen. WLAN später ändern: beim Einschalten 3 s einen Finger
@@ -42,6 +46,8 @@ In GlassOut ein **Fragment** von der Kapitänshälfte des Fenix-Panels `dcdu` an
    | GlassOut | DCDU-Bild kommt an | GlassOut starten, Flug laden, Fragment in der Liste wählen |
    | Simulator | SimConnect verbunden | **rot** = SimConnect.dll fehlt, siehe unten; **gelb** = MSFS läuft nicht |
    | Display | verbunden | wird automatisch gefunden; eingeschaltet und im selben Netz? |
+
+   <img src="docs/img/bridge-green.png" width="420">
 
 3. Auf Wunsch **Mit Windows starten** anhaken. Die Bridge wartet dann im Infobereich.
 

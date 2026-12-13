@@ -182,7 +182,9 @@ struct App::Impl {
                     std::to_string(p.height) + (p.gpu_matched ? "" : "  (not rendered yet)") + "\n";
         if (list != last_panel_list) {
             last_panel_list = list;
-            log::info("GlassOut panels (%zu):\n%s", panels.size(), list.empty() ? "  (none)\n" : list.c_str());
+            // The full list is long (20+ panels with the Fenix): only at verbose level.
+            log::info("GlassOut: %zu panels available", panels.size());
+            log::verbose("GlassOut panels (%zu):\n%s", panels.size(), list.empty() ? "  (none)\n" : list.c_str());
         }
 
         // A fragment of that name wins: it names both the panel and the rectangle to show.
