@@ -68,4 +68,7 @@ Details: [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md).
 Basiert auf [rodavrow/plugin-xte-dcdu](https://github.com/rodavrow/plugin-xte-dcdu) (GPL-3.0).
 Rahmen: Remix der Designs von Julian_3D_UK / JimmyB-UK (CC BY-SA 4.0, siehe MakerWorld).
 Diese Software: **GPL-3.0-or-later**, siehe [LICENSE](LICENSE) und [COPYRIGHT](COPYRIGHT).
-Keine Verbindung zu Fenix Simulations, ToLiss, GlassOut, BeyondATC oder Microsoft.
+Airbus, A320, Fenix, ToLiss, GlassOut, BeyondATC, Microsoft Flight Simulator und X-Plane sind
+Marken ihrer Inhaber. Privates, nicht-kommerzielles Hobbyprojekt, ohne Verbindung zu oder
+Unterstützung durch diese Firmen. Nur für die Flugsimulation, nicht für die echte Luftfahrt.
+Datenschutz: [PRIVACY](PRIVACY). Keine Gewährleistung (siehe Lizenz).

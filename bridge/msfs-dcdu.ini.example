@@ -9,7 +9,7 @@
 host = 127.0.0.1
 port = 8787
 ; GlassOut calls this "analytics and future billing"; any value works today.
-app_key = demo
+app_key = xte-dcdu-bridge
 ; viewer  = do not keep the GlassOut engine alive (the GlassOut app owns it). Recommended.
 ; process = keep the engine running while the bridge is connected.
 connection_type = viewer

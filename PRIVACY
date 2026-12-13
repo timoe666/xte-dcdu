@@ -1,89 +1,56 @@
-// ---------------------------------------------------------------------
-//
-// XTE-DCDU
-//
-// Copyright (C) 2026 rodavrow
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <http://www.gnu.org/licenses/>.
-//
-// ---------------------------------------------------------------------
+XTE-DCDU - Privacy / Datenschutz
+================================
 
-Privacy policy
+This project is open source, released under the GNU General Public License
+version 3 or later (GPL-3.0-or-later). It contains no telemetry, no analytics,
+no advertising and no remote logging. None of its parts sends data to the
+authors or to any other internet service.
 
-This project is open source, released under the GNU General Public
-License version 3 or later (GPL-3.0-or-later).
+ESP32-S3 firmware (the display)
+-------------------------------
+- Stores the Wi-Fi name and password you enter (on the flash web page via
+  USB, or in the "XTE-DCDU-Setup" setup page) only in the device's own flash.
+- On your local network only: receives the DCDU picture over TCP (port 4711),
+  sends button presses back, answers discovery requests (UDP port 4712) with
+  its name, a device id derived from its MAC address, port, firmware version
+  and whether it is busy, and announces itself by mDNS as xte-dcdu.local.
+- Optional Arduino OTA updates on the local network, started by you.
+- Makes no connections to the internet.
 
-XTE-DCDU consists of two components: an X-Plane 12 plugin and firmware
-for an ESP32-S3 + LCD device. Neither component captures or uploads any
-personally identifiable information.
+MSFS bridge (DCDU-Bridge.exe / msfs-dcdu.exe)
+---------------------------------------------
+- Talks only to programs on your PC or local network: GlassOut (WebSocket,
+  default 127.0.0.1:8787), Microsoft Flight Simulator (SimConnect) and the
+  display (TCP 4711, UDP broadcast 4712 to find it).
+- Stores its settings and a log file (bridge.log, overwritten at each start)
+  in %APPDATA%\XTE-DCDU\ or next to the program. "Start with Windows" writes
+  one entry under HKCU\Software\Microsoft\Windows\CurrentVersion\Run, which
+  unticking removes.
+- Makes no connections to the internet.
 
-Plugin (X-Plane)
-----------------
-- Reads the DCDU region of the ToLiss A320 panel texture from the
-  simulator's GPU and forwards it, frame-by-frame, over a TCP socket
-  on the user's local network to the address configured in
-  `xte-dcdu.cfg`.
-- Reads and writes only its own files inside the plugin directory:
-  `xte-dcdu.cfg` (user configuration) and `xte-dcdu-dump.jpg` (only
-  when the user explicitly triggers the `xtedcdu/dump_frame` command).
-- Writes diagnostic messages (prefixed `XTE-DCDU:`) to X-Plane's
-  local `Log.txt`. No log data leaves the user's machine.
-- Makes no outbound connections to the internet. The only network
-  traffic is the TCP session to the user-specified ESP32 address
-  (or, in server mode, accepting an inbound connection from it) on
-  the user's local network.
+X-Plane plugin
+--------------
+- Reads the DCDU region of the ToLiss A320 panel texture and sends it over
+  TCP to the display address configured in xte-dcdu.cfg on your local network.
+- Reads/writes only its own files in the plugin folder and writes diagnostic
+  lines to X-Plane's local Log.txt.
+- Makes no connections to the internet.
 
-Firmware (ESP32-S3)
--------------------
-- Connects to a Wi-Fi network using SSID and password supplied by the
-  user in `firmware/credentials.ini`. These credentials are flashed
-  into the device only and are never transmitted off-device.
-- Receives DCDU frames over TCP from the plugin and displays them on
-  the attached LCD. Sends button-press events back to the plugin over
-  the same socket.
-- Supports Arduino OTA on the local network for firmware updates
-  initiated by the user.
-- Makes no outbound connections to the internet, contains no
-  telemetry, no analytics, and no remote logging.
+Flash web page (GitHub Pages)
+-----------------------------
+- Hosted by GitHub (https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+  GitHub, as host, processes technical access data such as your IP address.
+- The page itself sets no cookies and uses no tracking. ESP Web Tools is
+  served from the same site. The firmware is transferred only from your
+  browser to the device connected by USB (Web Serial).
 
-No information about the user, the user's flights, or the user's
-machine is visible to the developer or uploaded anywhere. The project
-contains no ads, no tracking, no telemetry, and no third-party
-services. It is truly free in both price and user freedom.
+Third-party software you use alongside this project (MSFS, GlassOut, Fenix,
+X-Plane, BeyondATC, GitHub) is governed by its own privacy terms.
 
-I hope you enjoy this free open source project for your X-Plane flight
-simulator.
-
-rodavrow
-
-// ---------------------------------------------------------------------
-//
-// XTE-DCDU
-//
-// Copyright (C) 2026 rodavrow
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <http://www.gnu.org/licenses/>.
-//
-// ---------------------------------------------------------------------
+Deutsch (Kurzfassung)
+---------------------
+Keine Telemetrie, keine Analyse, keine Werbung. Firmware, Bridge und Plugin
+verbinden sich nicht mit dem Internet, sondern nur im lokalen Netz bzw. auf
+dem eigenen PC. WLAN-Zugangsdaten bleiben im Gerät. Die Flash-Webseite liegt
+bei GitHub Pages; GitHub verarbeitet dabei als Hoster technische Zugriffsdaten
+(z. B. IP-Adresse). Die Seite setzt keine Cookies und kein Tracking.

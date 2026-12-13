@@ -41,7 +41,7 @@ TEST_CASE("minimal_config_gets_spec_defaults") {
     const Config c = ok(kMinimal);
     CHECK(c.glassout_host == "127.0.0.1");
     CHECK(c.glassout_port == 8787);
-    CHECK(c.app_key == "demo");
+    CHECK(c.app_key == "xte-dcdu-bridge");
     CHECK(c.connection_type == ConnectionType::Viewer);
     CHECK(c.panel == "DCDU");
     CHECK(c.candidate_pick == 0);

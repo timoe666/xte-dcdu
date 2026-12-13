@@ -33,7 +33,7 @@ struct Config {
     // [glassout]
     std::string glassout_host = "127.0.0.1";
     uint16_t glassout_port = 8787;
-    std::string app_key = "demo";
+    std::string app_key = "xte-dcdu-bridge";
     ConnectionType connection_type = ConnectionType::Viewer;
     std::string panel;  // exact panel id, or case-insensitive name match (required)
     int candidate_pick = 0;

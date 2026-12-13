@@ -169,6 +169,11 @@ jobs:
           cp "fw/xte-dcdu-firmware-$v.bin" site/xte-dcdu-full.bin
           jq --arg v "$v" '.version = $v' docs/manifest.json > site/manifest.json
           cp -r docs/img site/ 2>/dev/null || true
+          # Self-host ESP Web Tools (Apache-2.0) so the page makes no third-party requests.
+          npm pack esp-web-tools@10 --silent
+          tar xzf esp-web-tools-*.tgz
+          cp -r package/dist/web site/esp-web-tools
+          cp package/LICENSE* site/esp-web-tools/ 2>/dev/null || echo "ESP Web Tools - Apache-2.0 - https://github.com/esphome/esp-web-tools" > site/esp-web-tools/LICENSE.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

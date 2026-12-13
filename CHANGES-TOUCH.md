@@ -37,7 +37,7 @@ bleibt unter derselben Lizenz.
 
 ## BRT / DIM (Helligkeit)
 
-- Taster an P3: BRT = IO17, DIM = IO18, jeweils gegen GND.
+- Taster an P3: BRT = IO18, DIM = IO17, jeweils gegen GND.
 - 10 Helligkeitsstufen per PWM auf der Hintergrundbeleuchtung (GPIO1).
 - Gedrückt halten = Auto-Repeat. Die Stufe wird 2 s nach der letzten Änderung gespeichert
   und nach dem Einschalten wiederhergestellt.

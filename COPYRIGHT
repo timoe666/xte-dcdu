@@ -54,4 +54,10 @@ Not part of this project and NOT distributed with it:
   network interface.
 
 Browser flasher: ESP Web Tools (https://github.com/esphome/esp-web-tools,
-Apache-2.0), loaded from unpkg.com by docs/index.html.
+Apache-2.0), copied unmodified into the published page with its LICENSE.
+
+Fenix A320 L:var names in bridge/msfs-dcdu.ini.example: from the YourControls
+Fenix A320 profile (https://github.com/D1ngtalk/Yourcontrols-config-for-Fenixsim-A320).
+
+3D-printable parts are not part of this repository; the frame for the
+JC3248W535C is published separately on MakerWorld (CC BY-SA 4.0).

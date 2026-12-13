@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XTE-DCDU – Firmware installieren / Install firmware</title>
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<script type="module">
+  // ESP Web Tools is copied next to this page by the release build (no third-party request).
+  // Local test without that copy: fall back to the public CDN.
+  import('./esp-web-tools/install-button.js').catch(
+    () => import('https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module'));
+</script>
 <style>
   :root { --bg:#0e1116; --card:#171b22; --fg:#e6e8eb; --dim:#9aa3ad; --acc:#36d399; --warn:#f5b041; }
   * { box-sizing:border-box; }
@@ -86,6 +91,8 @@
   <p><small>
     <span data-l="de">Freie Software (GPL-3.0), basiert auf rodavrow/plugin-xte-dcdu.</span>
     <span data-l="en">Free software (GPL-3.0), based on rodavrow/plugin-xte-dcdu.</span>
+    <span data-l="de">Diese Seite setzt keine Cookies und erfasst keine Daten; die Firmware wird nur zwischen Browser und Gerät übertragen.</span>
+    <span data-l="en">This page sets no cookies and collects no data; the firmware only goes from your browser to the device.</span>
     <a href="https://github.com/timoe666/xte-dcdu">GitHub</a>
   </small></p>
 </main>

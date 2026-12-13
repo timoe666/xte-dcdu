@@ -83,4 +83,7 @@ Picture and buttons use TCP port **4711**.
 Based on [rodavrow/plugin-xte-dcdu](https://github.com/rodavrow/plugin-xte-dcdu) (GPL-3.0).
 Frame: remix of the designs by Julian_3D_UK / JimmyB-UK (CC BY-SA 4.0, see MakerWorld).
 This software: **GPL-3.0-or-later**, see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
-Not affiliated with Fenix Simulations, ToLiss, GlassOut, BeyondATC or Microsoft.
+Airbus, A320, Fenix, ToLiss, GlassOut, BeyondATC, Microsoft Flight Simulator and X-Plane are
+trademarks of their owners. This is a private, non-commercial hobby project, not affiliated with
+or endorsed by any of them. For flight simulation only - not for real aviation.
+Privacy: [PRIVACY](PRIVACY). No warranty (see the license).
