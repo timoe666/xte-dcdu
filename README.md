@@ -1,6 +1,6 @@
 # XTE-DCDU – A320 DCDU display for MSFS 2024 (Fenix) and X-Plane 12 (ToLiss)
 
-**[Deutsch](README.de.md)** · Hardware / 3D print: **[MakerWorld](MAKERWORLD_LINK)**
+**[Deutsch](README.de.md)** · Hardware / 3D print: **[MakerWorld](https://makerworld.com/models/3809097-a320-dcdu-panel-with-working-buttons-esp32-s3)**
 
 A real DCDU for the home cockpit. A 3.5″ touch display (Guition JC3248W535C, ESP32-S3) shows
 the aircraft's DCDU over Wi-Fi. Its buttons and touch zones work the DCDU in the sim, so
