@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTE-DCDU – Firmware installieren / Install firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { --bg:#0e1116; --card:#171b22; --fg:#e6e8eb; --dim:#9aa3ad; --acc:#36d399; --warn:#f5b041; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 24px; }
+  .lang { float:right; }
+  .lang button { background:none; border:1px solid #333a44; color:var(--fg); padding:4px 10px; border-radius:6px; cursor:pointer; }
+  .lang button.on { border-color:var(--acc); color:var(--acc); }
+  .card { background:var(--card); border-radius:12px; padding:20px 22px; margin:16px 0; }
+  ol { padding-left:22px; margin:0; } li { margin:6px 0; }
+  .install { text-align:center; padding:28px 0 20px; }
+  esp-web-install-button button[slot="activate"] {
+    font-size:18px; font-weight:600; padding:14px 28px; border:0; border-radius:10px;
+    background:var(--acc); color:#0b1a12; cursor:pointer; }
+  .warn { color:var(--warn); }
+  a { color:var(--acc); }
+  code { background:#232933; padding:1px 6px; border-radius:4px; }
+  small { color:var(--dim); }
+  [data-l="en"] { display:none; }
+  body.en [data-l="de"] { display:none; } body.en [data-l="en"] { display:revert; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button id="b-de" class="on">DE</button> <button id="b-en">EN</button></div>
+  <h1>XTE-DCDU</h1>
+  <p class="sub" data-l="de">A320-DCDU-Display (JC3248W535C) – Firmware direkt im Browser installieren.</p>
+  <p class="sub" data-l="en">A320 DCDU display (JC3248W535C) – install the firmware right from your browser.</p>
+
+  <div class="card">
+    <ol data-l="de">
+      <li>Display per <b>USB-C-Datenkabel</b> mit dem PC verbinden.</li>
+      <li>Auf <b>Installieren</b> klicken und den Anschluss wählen (meist „USB JTAG/serial debug unit“).</li>
+      <li>Nach der Installation fragt die Seite nach dem <b>WLAN</b> – Netz wählen, Passwort eingeben, fertig.</li>
+      <li>Dann die <a href="https://github.com/timoe666/xte-dcdu/releases/latest">DCDU-Bridge</a> auf dem Sim-PC starten. Sie findet das Display von selbst.</li>
+    </ol>
+    <ol data-l="en">
+      <li>Connect the display to the PC with a <b>USB-C data cable</b>.</li>
+      <li>Click <b>Install</b> and pick the port (usually “USB JTAG/serial debug unit”).</li>
+      <li>After installing, the page asks for your <b>Wi-Fi</b> – pick the network, enter the password, done.</li>
+      <li>Then start the <a href="https://github.com/timoe666/xte-dcdu/releases/latest">DCDU Bridge</a> on the sim PC. It finds the display by itself.</li>
+    </ol>
+  </div>
+
+  <div class="install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate"><span data-l="de">Installieren</span><span data-l="en">Install</span></button>
+      <span slot="unsupported" class="warn">
+        <span data-l="de">Dieser Browser kann keine Geräte per USB ansprechen. Bitte <b>Chrome</b> oder <b>Edge</b> am PC verwenden.</span>
+        <span data-l="en">This browser can’t talk to USB devices. Please use <b>Chrome</b> or <b>Edge</b> on a desktop PC.</span>
+      </span>
+      <span slot="not-allowed" class="warn">
+        <span data-l="de">Die Seite muss über https geöffnet werden.</span>
+        <span data-l="en">This page must be opened via https.</span>
+      </span>
+    </esp-web-install-button>
+    <p><small id="ver"></small></p>
+  </div>
+
+  <div class="card">
+    <h3 data-l="de">Klappt nicht?</h3>
+    <h3 data-l="en">Not working?</h3>
+    <ul data-l="de">
+      <li><b>Kein Anschluss in der Liste:</b> anderes Kabel probieren (viele Kabel laden nur). Sonst <code>BOOT</code>-Taste auf der Platine halten, USB einstecken, loslassen – dann erneut versuchen.</li>
+      <li><b>WLAN-Abfrage erscheint nicht:</b> Kein Problem. Das Display öffnet selbst das WLAN <code>XTE-DCDU-Setup</code>. Mit dem Handy verbinden, die Einrichtungsseite öffnet sich, Heim-WLAN wählen. Oder hier nochmal auf „Installieren“ → „Wi-Fi einrichten“.</li>
+      <li><b>WLAN später ändern:</b> Beim Einschalten 3 Sekunden einen Finger aufs Display legen.</li>
+      <li>Nur 2,4-GHz-WLAN wird unterstützt (ESP32).</li>
+    </ul>
+    <ul data-l="en">
+      <li><b>No port in the list:</b> try another cable (many only charge). Otherwise hold the <code>BOOT</code> button on the board, plug in USB, release – then try again.</li>
+      <li><b>No Wi-Fi prompt:</b> No problem. The display opens its own Wi-Fi <code>XTE-DCDU-Setup</code>. Join it with your phone, the setup page opens, pick your home Wi-Fi. Or click “Install” here again → “Configure Wi-Fi”.</li>
+      <li><b>Change Wi-Fi later:</b> keep a finger on the screen for 3 seconds while powering on.</li>
+      <li>Only 2.4 GHz Wi-Fi is supported (ESP32).</li>
+    </ul>
+  </div>
+
+  <p><small>
+    <span data-l="de">Freie Software (GPL-3.0), basiert auf rodavrow/plugin-xte-dcdu.</span>
+    <span data-l="en">Free software (GPL-3.0), based on rodavrow/plugin-xte-dcdu.</span>
+    <a href="https://github.com/timoe666/xte-dcdu">GitHub</a>
+  </small></p>
+</main>
+<script>
+  const setLang = l => {
+    document.body.classList.toggle('en', l === 'en');
+    document.documentElement.lang = l;
+    document.getElementById('b-de').classList.toggle('on', l === 'de');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+  };
+  document.getElementById('b-de').onclick = () => setLang('de');
+  document.getElementById('b-en').onclick = () => setLang('en');
+  if (!navigator.language.toLowerCase().startsWith('de')) setLang('en');
+  fetch('manifest.json').then(r => r.json()).then(m => {
+    document.getElementById('ver').textContent = 'Firmware ' + m.version;
+  }).catch(() => {});
+</script>
+</body>
+</html>

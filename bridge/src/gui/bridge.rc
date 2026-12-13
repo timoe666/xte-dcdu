@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include <winver.h>
+
+1 ICON "bridge.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "XTE-DCDU project"
+      VALUE "FileDescription", "XTE-DCDU Bridge (GlassOut -> DCDU display)"
+      VALUE "FileVersion", DCDU_VERSION_RC
+      VALUE "InternalName", "DCDU-Bridge"
+      VALUE "LegalCopyright", "GPL-3.0-or-later"
+      VALUE "OriginalFilename", "DCDU-Bridge.exe"
+      VALUE "ProductName", "XTE-DCDU"
+      VALUE "ProductVersion", DCDU_VERSION_RC
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

@@ -1,0 +1,35 @@
+# Build outputs
+plugin/build/
+plugin/out/
+plugin/cmake-build-*/
+firmware/.pio/
+firmware/.pioenvs/
+firmware/.piolibdeps/
+bridge/build/
+bridge/out/
+dist/
+pkg/
+site/
+
+# Never commit: Microsoft SimConnect (users bring their own), local settings
+SimConnect.dll
+msfs-dcdu.ini
+firmware/credentials.ini
+
+# Vendored deps (user-provided; not redistributed)
+plugin/XPLM/CHeaders/
+plugin/XPLM/Libraries/
+plugin/third_party/xxhash/xxhash.h
+
+# Editor / OS
+.vs/
+.idea/
+*.swp
+*.user
+.DS_Store
+Thumbs.db
+
+# Local overrides
+plugin/xte-dcdu.cfg
+xte-dcdu.cfg
+test_sender.py

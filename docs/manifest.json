@@ -1,0 +1,12 @@
+{
+  "name": "XTE-DCDU",
+  "version": "dev",
+  "new_install_prompt_erase": false,
+  "new_install_improv_wait_time": 15,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "xte-dcdu-full.bin", "offset": 0 }]
+    }
+  ]
+}

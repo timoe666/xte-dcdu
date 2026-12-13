@@ -1,0 +1,177 @@
+# Builds everything on every push; on a version tag (v1.2.3) it also publishes
+# a GitHub release and the browser flasher on GitHub Pages.
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - id: v
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # ---------------------------------------------------------------------------
+  # ESP32-S3 firmware -> one merged image for the browser flasher + app image for OTA
+  # ---------------------------------------------------------------------------
+  firmware:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - run: pip install --upgrade platformio
+      - name: Build
+        working-directory: firmware
+        env:
+          PLATFORMIO_BUILD_FLAGS: '-DFW_VERSION=\"${{ needs.version.outputs.version }}\"'
+        run: |
+          cp -n credentials.ini.example credentials.ini
+          pio run -e jc3248w535
+      - name: Collect
+        run: |
+          mkdir -p dist
+          cp firmware/.pio/build/jc3248w535/xte-dcdu-full.bin "dist/xte-dcdu-firmware-${{ needs.version.outputs.version }}.bin"
+          cp firmware/.pio/build/jc3248w535/firmware.bin      "dist/xte-dcdu-ota-${{ needs.version.outputs.version }}.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: dist/*
+
+  # ---------------------------------------------------------------------------
+  # MSFS bridge (Windows GUI). No MSFS SDK needed: SimConnect.dll is loaded at run time.
+  # ---------------------------------------------------------------------------
+  bridge:
+    needs: version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: bridge/build/_deps
+          key: deps-${{ hashFiles('bridge/cmake/deps.cmake') }}
+      - name: Configure
+        run: cmake -S bridge -B bridge/build -A x64 -DDCDU_VERSION=${{ needs.version.outputs.version }}
+      - name: Build
+        run: cmake --build bridge/build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir bridge/build -C Release --output-on-failure
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = "${{ needs.version.outputs.version }}"
+          cmake --install bridge/build --config Release --prefix pkg
+          Copy-Item docs/LIESMICH-README.txt pkg/
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path pkg/* -DestinationPath "dist/XTE-DCDU-Bridge-$v.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridge
+          path: dist/*
+
+  # ---------------------------------------------------------------------------
+  # X-Plane 12 plugin (win.xpl). The X-Plane SDK and xxhash are fetched at build time.
+  # ---------------------------------------------------------------------------
+  plugin-windows:
+    needs: version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download X-Plane SDK and xxhash
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://developer.x-plane.com/wp-content/plugins/code-sample-generation/sdk_zip_files/XPSDK430.zip" -OutFile XPSDK.zip -UserAgent "Mozilla/5.0"
+          Expand-Archive XPSDK.zip -DestinationPath xpsdk
+          $root = if (Test-Path xpsdk/CHeaders) { "xpsdk" } else { "xpsdk/SDK" }
+          Copy-Item -Recurse "$root/CHeaders" plugin/XPLM/CHeaders -Force
+          Copy-Item -Recurse "$root/Libraries" plugin/XPLM/Libraries -Force
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Cyan4973/xxHash/v0.8.2/xxhash.h" -OutFile plugin/third_party/xxhash/xxhash.h
+      - run: cmake -S plugin -B plugin/build -A x64
+      - run: cmake --build plugin/build --config Release
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = "${{ needs.version.outputs.version }}"
+          New-Item -ItemType Directory -Force pkg/Plugin-XTE-DCDU/64 | Out-Null
+          Copy-Item plugin/build/Release/win.xpl pkg/Plugin-XTE-DCDU/64/win.xpl
+          Copy-Item plugin/xte-dcdu.cfg.example pkg/Plugin-XTE-DCDU/
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path pkg/* -DestinationPath "dist/XTE-DCDU-XPlane-Plugin-$v.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin
+          path: dist/*
+
+  # ---------------------------------------------------------------------------
+  # Tag only: GitHub release + browser flasher on GitHub Pages
+  # ---------------------------------------------------------------------------
+  release:
+    if: needs.version.outputs.release == 'true'
+    needs: [version, firmware, bridge, plugin-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+
+  pages:
+    if: needs.version.outputs.release == 'true'
+    needs: [version, firmware]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: fw
+      - name: Assemble site
+        run: |
+          v="${{ needs.version.outputs.version }}"
+          mkdir -p site
+          cp docs/index.html site/
+          cp "fw/xte-dcdu-firmware-$v.bin" site/xte-dcdu-full.bin
+          jq --arg v "$v" '.version = $v' docs/manifest.json > site/manifest.json
+          cp -r docs/img site/ 2>/dev/null || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
