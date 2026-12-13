@@ -910,7 +910,7 @@ void setup() {
 #endif
     ArduinoOTA.begin();                       // also starts mDNS
     MDNS.addService("xte-dcdu", "tcp", LISTEN_PORT);
-    MDNS.addServiceTxt("xte-dcdu", "tcp", "id", g_dev_id);
+    MDNS.addServiceTxt("xte-dcdu", "tcp", "id", (const char*)g_dev_id);
     MDNS.addServiceTxt("xte-dcdu", "tcp", "fw", FW_VERSION);
     discovery::begin(DEVICE_HOSTNAME, g_dev_id, LISTEN_PORT, FW_VERSION, client_busy);
 

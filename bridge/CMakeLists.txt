@@ -77,7 +77,7 @@ target_compile_definitions(DCDU-Bridge PRIVATE DCDU_VERSION_RC="${DCDU_VERSION}"
 target_link_libraries(DCDU-Bridge PRIVATE dcdu_app dcdu_sim comctl32 comdlg32 shell32 ole32 advapi32)
 
 install(TARGETS DCDU-Bridge RUNTIME DESTINATION .)
-install(FILES msfs-dcdu.ini.example LICENSE DESTINATION .)
+install(FILES msfs-dcdu.ini.example "${CMAKE_SOURCE_DIR}/../LICENSE" DESTINATION .)
 
 # --- Tests --------------------------------------------------------------------------------
 if(MSFS_DCDU_BUILD_TESTS)
