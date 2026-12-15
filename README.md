@@ -19,6 +19,30 @@ MSFS 2024 + Fenix A320 ─► GlassOut ─► DCDU-Bridge.exe ──Wi-Fi──�
 **You need:** the display (see MakerWorld), a USB-C data cable, Chrome or Edge,
 [GlassOut](https://glassout.flyingart.dev) (payware) and the free MSFS SDK (for the buttons).
 
+### 0. Wiring the buttons
+<img src="docs/img/wiring.png" width="760">
+
+Every button is a momentary push button (normally open) between its IO pin and **GND**; the
+firmware uses the internal pull-ups, so no resistors are needed. The buttons are optional:
+the touch zones on the screen do the same as the eight P2 buttons.
+
+| Connector · pin | GPIO | DCDU key |
+|---|---|---|
+| P2 · 1 | IO5  | PGE − |
+| P2 · 2 | IO6  | PGE + |
+| P2 · 3 | IO7  | right key, upper (LSK1R) |
+| P2 · 4 | IO15 | right key, lower (LSK2R) |
+| P2 · 5 | IO16 | left key, lower (LSK2L) |
+| P2 · 6 | IO46 | left key, upper (LSK1L) |
+| P2 · 7 | IO9  | MSG + |
+| P2 · 8 | IO14 | MSG − |
+| P3 | IO18 | BRT (brighter, works on the display itself) |
+| P3 | IO17 | DIM (darker, works on the display itself) |
+| P3 | GND  | common GND for all buttons (the metal tabs of P2 are GND too) |
+| P3 | 3V3  | **leave free** – never connect a button here |
+
+P2 is an 8-pin JST 1.25 mm connector. PRINT has no function in the sim.
+
 ### 1. Flash the display (2 minutes, no tools)
 1. Connect the display to the PC by USB-C.
 2. Open **https://timoe666.github.io/xte-dcdu/** in Chrome or Edge and click **Install**.

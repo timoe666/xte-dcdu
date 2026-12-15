@@ -19,6 +19,30 @@ MSFS 2024 + Fenix A320 ─► GlassOut ─► DCDU-Bridge.exe ──WLAN──�
 **Du brauchst:** das Display (siehe MakerWorld), ein USB-C-Datenkabel, Chrome oder Edge,
 [GlassOut](https://glassout.flyingart.dev) (kostenpflichtig) und das kostenlose MSFS SDK (für die Tasten).
 
+### 0. Tasten verkabeln
+<img src="docs/img/wiring.png" width="760">
+
+Jede Taste ist ein Taster (Schließer) zwischen ihrem IO-Pin und **GND**. Die Firmware nutzt
+die internen Pull-ups, Widerstände sind nicht nötig. Die Tasten sind optional: Die Touch-Zonen
+auf dem Display machen dasselbe wie die acht Tasten an P2.
+
+| Stecker · Pin | GPIO | DCDU-Taste |
+|---|---|---|
+| P2 · 1 | IO5  | PGE − |
+| P2 · 2 | IO6  | PGE + |
+| P2 · 3 | IO7  | rechte Taste oben (LSK1R) |
+| P2 · 4 | IO15 | rechte Taste unten (LSK2R) |
+| P2 · 5 | IO16 | linke Taste unten (LSK2L) |
+| P2 · 6 | IO46 | linke Taste oben (LSK1L) |
+| P2 · 7 | IO9  | MSG + |
+| P2 · 8 | IO14 | MSG − |
+| P3 | IO18 | BRT (heller, wirkt direkt im Display) |
+| P3 | IO17 | DIM (dunkler, wirkt direkt im Display) |
+| P3 | GND  | gemeinsame Masse aller Tasten (die Metall-Laschen von P2 sind auch GND) |
+| P3 | 3V3  | **frei lassen** – hier nie eine Taste anschließen |
+
+P2 ist ein 8-poliger JST-1,25-mm-Stecker. PRINT hat im Sim keine Funktion.
+
 ### 1. Display flashen (2 Minuten, ohne Werkzeuge)
 1. Display per USB-C mit dem PC verbinden.
 2. **https://timoe666.github.io/xte-dcdu/** in Chrome oder Edge öffnen und **Installieren** klicken.
