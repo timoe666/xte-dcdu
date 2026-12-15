@@ -45,6 +45,10 @@ P2 ist ein 8-poliger, P3 ein 4-poliger JST-1,25-mm-Stecker. Die Pin-Beschriftung
 aufgedruckt, aber erst sichtbar, wenn man das Gehäuse des Displays öffnet – nach dieser Beschriftung richten.
 PRINT hat im Sim keine Funktion.
 
+<img src="docs/img/p3-connector.jpg" width="420" alt="P3 auf der Platine: GND, 3V3, IO17, IO18">
+
+*P3 auf der Platine: GND (schwarz, gemeinsame Masse), 3V3 frei, IO17 (DIM), IO18 (BRT).*
+
 ### 1. Display flashen (2 Minuten, ohne Werkzeuge)
 1. Display per USB-C mit dem PC verbinden.
 2. **https://timoe666.github.io/xte-dcdu/** in Chrome oder Edge öffnen und **Installieren** klicken.

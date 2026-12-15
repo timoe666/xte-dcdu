@@ -44,6 +44,10 @@ the touch zones on the screen do the same as the eight P2 buttons.
 P2 is an 8-pin, P3 a 4-pin JST 1.25 mm connector. The pin labels are printed on the board, but you only
 see them after opening the display housing – go by those labels. PRINT has no function in the sim.
 
+<img src="docs/img/p3-connector.jpg" width="420" alt="P3 on the board: GND, 3V3, IO17, IO18">
+
+*P3 on the board: GND (black, common ground), 3V3 free, IO17 (DIM), IO18 (BRT).*
+
 ### 1. Flash the display (2 minutes, no tools)
 1. Connect the display to the PC by USB-C.
 2. Open **https://timoe666.github.io/xte-dcdu/** in Chrome or Edge and click **Install**.
