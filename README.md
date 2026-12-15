@@ -41,7 +41,8 @@ the touch zones on the screen do the same as the eight P2 buttons.
 | P3 | GND  | common GND for all buttons (the metal tabs of P2 are GND too) |
 | P3 | 3V3  | **leave free** – never connect a button here |
 
-P2 is an 8-pin JST 1.25 mm connector. PRINT has no function in the sim.
+P2 is an 8-pin, P3 a 4-pin JST 1.25 mm connector. The pin labels are printed on the board, but you only
+see them after opening the display housing – go by those labels. PRINT has no function in the sim.
 
 ### 1. Flash the display (2 minutes, no tools)
 1. Connect the display to the PC by USB-C.

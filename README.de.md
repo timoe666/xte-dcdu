@@ -41,7 +41,9 @@ auf dem Display machen dasselbe wie die acht Tasten an P2.
 | P3 | GND  | gemeinsame Masse aller Tasten (die Metall-Laschen von P2 sind auch GND) |
 | P3 | 3V3  | **frei lassen** – hier nie eine Taste anschließen |
 
-P2 ist ein 8-poliger JST-1,25-mm-Stecker. PRINT hat im Sim keine Funktion.
+P2 ist ein 8-poliger, P3 ein 4-poliger JST-1,25-mm-Stecker. Die Pin-Beschriftung ist auf der Platine
+aufgedruckt, aber erst sichtbar, wenn man das Gehäuse des Displays öffnet – nach dieser Beschriftung richten.
+PRINT hat im Sim keine Funktion.
 
 ### 1. Display flashen (2 Minuten, ohne Werkzeuge)
 1. Display per USB-C mit dem PC verbinden.
